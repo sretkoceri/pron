@@ -1,0 +1,10 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Chalk Shorts</title>
+<style>html,body{margin:0;background:#0b0f0c;height:100%;display:grid;place-items:center}canvas{display:block;max-height:100vh;max-width:100vw}</style>
+<script type="importmap">{"imports":{"three":"../node_modules/three/build/three.module.js"}}</script></head>
+<body><script type="module">
+const q = new URLSearchParams(location.search), ep = q.get('ep') || 'ocean-depth';
+const { create } = await import(`./episodes/${ep}/episode.js`);
+const film = await create({ W: +(q.get('w') || 540), H: +(q.get('h') || 960) }); document.body.append(film.canvas);
+window.film = film; window.ready = true;
+if (!q.has('record')) { const t0 = performance.now(); (function f() { film.renderAt(((performance.now() - t0) / 1000) % film.duration, 1); requestAnimationFrame(f); })(); }
+</script></body></html>
